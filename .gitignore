@@ -1,18 +1,15 @@
 # Python
 __pycache__/
-*.py[cod]
-# *.sqlite3
+*.pyc
+*.pyo
 
-# Virtual env
+# Virtual environment
 .venv/
 
 # Django
-staticfiles/
-media/
+db.sqlite3
+.env
 
 # OS
 .DS_Store
-
-# Environment
-.env
-.env.*
+Thumbs.db
