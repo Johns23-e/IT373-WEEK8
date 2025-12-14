@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EVSU Portal</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* KEEP EXISTING RED BACKGROUND FROM style.css */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* CARD */
+        .login-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 70px 40px 40px;
+            border-radius: 18px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+            overflow: hidden;
+            animation: fadeUp 0.6s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LARGE CENTER LOGO (WATERMARK) */
+        .bg-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            opacity: 0.06;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* CONTENT ABOVE LOGO */
+        .login-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.75;
+            margin-bottom: 28px;
+        }
+
+        /* INPUTS */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1.5px solid #d0d0d0;
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .input-group input::placeholder {
+            color: #aaa;
+        }
+
+        .input-group input:focus {
+            border-color: maroon;
+            box-shadow: 0 0 0 4px rgba(128,0,0,0.15);
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+        }
+
+        /* ERROR */
+        .error {
+            background: rgba(255,0,0,0.08);
+            border-left: 4px solid red;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        /* FOOTER TEXT */
+        .footer-text {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.65;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 60px 25px 32px;
+            }
+            .bg-logo {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+
+        <!-- BIG LOGO BEHIND FORM -->
+        <div class="bg-logo">
+            <img src="{% static 'img/EVSU.png' %}" alt="EVSU Logo">
+        </div>
+
+        <div class="login-content">
+            <h2>EVSU Login Portal</h2>
+            <div class="subtitle">Sign in to your official university account</div>
+
+            {% if message %}
+                <div class="error">{{ message }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="EVSU Username" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <button class="btn">Sign In</button>
+            </form>
+
+            <div class="footer-text">Eastern Visayas State University</div>
+        </div>
+    </div>
+</body>
+</html>

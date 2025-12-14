@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - EVSU Portal{% endblock %}
+{% load static %}
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div style="text-align:center; margin-bottom:40px;">
+    <h1 style="font-size:36px; color:#7A0000; font-weight:bold;">
+        Posts ({{ posts.count }})
+    </h1>
+    <p style="font-size:16px; color:#444; max-width:800px; margin:0 auto;">
+        Browse the latest announcements, events, and updates from EVSU.
+    </p>
+</div>
+
+<!-- SEARCH FORM -->
+<form method="GET" style="text-align:center; margin-bottom:40px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search title..." style="
+        padding:10px 15px;
+        width:250px;
+        border:2px solid #ddd;
+        border-radius:6px;
+        font-family:'Times New Roman', serif;
+        font-size:16px;
+        transition: border-color 0.3s;
+    " onfocus="this.style.borderColor='#A50000'" onblur="this.style.borderColor='#ddd'">
+    <button type="submit" style="
+        padding:10px 20px;
+        background:#A50000;
+        color:white;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+        font-family:'Times New Roman', serif;
+        font-size:16px;
+        transition: background 0.3s, transform 0.3s;
+    " onmouseover="this.style.background='#7A0000'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#A50000'; this.style.transform='translateY(0)'">
+        Search
+    </button>
+</form>
+
+<!-- POSTS GRID -->
+<div style="
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:25px;
+">
+
+    {% for post in posts %}
+    <div class="post-card" style="
+        background:#fff;
+        padding:25px;
+        border-radius:12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-left 0.3s ease;
+        font-family:'Times New Roman', serif;
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+        border-left: 4px solid transparent;
+    ">
+        <a href="{% url 'post_view' post.pk %}" style="
+            font-size:20px;
+            color:#7A0000;
+            font-weight:bold;
+            text-decoration:none;
+            margin-bottom:10px;
+        ">
+            {{ post.title }}
+        </a>
+        <p style="font-size:14px; color:#555; margin-bottom:10px;">
+            Posted on {{ post.date_posted|date:"F d, Y" }}
+        </p>
+        <p style="font-size:15px; color:#333;">
+            {{ post.content|truncatewords:25 }}
+        </p>
+    </div>
+    {% empty %}
+    <p style="font-size:16px; color:#444; text-align:center;">No posts available.</p>
+    {% endfor %}
+
+</div>
+
+<!-- PAGINATION -->
+{% if is_paginated %}
+<div style="text-align:center; margin-top:40px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+    {% if page_obj.has_previous %}
+        <a href="?q={{ request.GET.q }}&page={{ page_obj.previous_page_number }}" style="
+            padding:8px 14px;
+            background:#ddd;
+            border-radius:6px;
+            text-decoration:none;
+            color:#222;
+            font-family:'Times New Roman', serif;
+            transition: background 0.3s;
+        " onmouseover="this.style.background='#bbb'" onmouseout="this.style.background='#ddd'">Prev</a>
+    {% endif %}
+
+    <span style="font-family:'Times New Roman', serif; align-self:center;">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?q={{ request.GET.q }}&page={{ page_obj.next_page_number }}" style="
+            padding:8px 14px;
+            background:#ddd;
+            border-radius:6px;
+            text-decoration:none;
+            color:#222;
+            font-family:'Times New Roman', serif;
+            transition: background 0.3s;
+        " onmouseover="this.style.background='#bbb'" onmouseout="this.style.background='#ddd'">Next</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- HOVER EFFECT -->
+<style>
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    border-left: 4px solid #A50000;
+}
+</style>
+
+{% endblock %}

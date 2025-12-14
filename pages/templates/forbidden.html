@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Access Denied{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:60px auto;padding:30px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);font-family:Arial, Helvetica, sans-serif;">
+  <div style="display:flex;align-items:center;gap:18px;">
+    <div style="width:64px;height:64px;border-radius:50%;background:#ffe6e6;color:#a50000;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:28px;">!</div>
+    <div>
+      <h1 style="margin:0;color:#a50000;font-size:22px;">Access Denied</h1>
+      <p style="margin:6px 0 0;color:#444;font-size:15px;">{{ message }}</p>
+    </div>
+  </div>
+  <div style="margin-top:20px;">
+    <a href="{% url 'post_list' %}" style="display:inline-block;padding:8px 14px;background:#0077cc;color:#fff;border-radius:8px;text-decoration:none;">Return to Posts</a>
+  </div>
+</div>
+{% endblock %}

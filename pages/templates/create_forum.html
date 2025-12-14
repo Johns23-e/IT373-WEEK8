@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% block title %}Create New Forum - EVSU Portal{% endblock %}
+{% block content %}
+
+<div style="max-width:700px; margin:40px auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); font-family:'Times New Roman', serif;">
+    
+    <!-- Back Button -->
+    <div style="margin-bottom:25px;">
+        <a href="{% url 'forum_list' %}" style="
+            padding:8px 16px;
+            background:#555;
+            color:white;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            transition: background 0.3s, transform 0.2s;
+        "
+        onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'"
+        onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'"
+        >
+            &larr; Back
+        </a>
+    </div>
+
+    <h1 style="color:#7A0000; font-size:28px; margin-bottom:30px;">
+        Create EVSU Events
+    </h1>
+
+    <form method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:20px;">
+        {% csrf_token %}
+        
+        <!-- Forum Title Field -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="id_title" style="
+                font-weight:bold;
+                color:#333;
+                font-size:15px;
+            ">
+                Forum Title *
+            </label>
+            <input 
+                type="text"
+                name="title"
+                id="id_title"
+                value="{{ form.title.value|default:'' }}"
+                placeholder="Enter forum title..."
+                style="
+                    padding:12px;
+                    border:2px solid #ddd;
+                    border-radius:8px;
+                    font-family:Arial, sans-serif;
+                    font-size:14px;
+                    transition:border-color 0.3s;
+                "
+                onmouseover="this.style.borderColor='#A50000'"
+                onmouseout="this.style.borderColor='#ddd'"
+                onfocus="this.style.borderColor='#0077cc'"
+                onblur="this.style.borderColor='#ddd'"
+            />
+            {% if form.title.errors %}
+                <div style="color:#d9534f; font-size:13px;">
+                    {% for error in form.title.errors %}
+                        <p style="margin:3px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Forum Description Field -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="id_description" style="
+                font-weight:bold;
+                color:#333;
+                font-size:15px;
+            ">
+                Forum Description (Optional)
+            </label>
+            <textarea 
+                name="description"
+                id="id_description"
+                rows="5"
+                placeholder="Enter forum description..."
+                style="
+                    padding:12px;
+                    border:2px solid #ddd;
+                    border-radius:8px;
+                    font-family:Arial, sans-serif;
+                    font-size:14px;
+                    min-height:150px;
+                    resize:vertical;
+                    transition:border-color 0.3s;
+                "
+                onmouseover="this.style.borderColor='#A50000'"
+                onmouseout="this.style.borderColor='#ddd'"
+                onfocus="this.style.borderColor='#0077cc'"
+                onblur="this.style.borderColor='#ddd'"
+            >{{ form.description.value|default:'' }}</textarea>
+            {% if form.description.errors %}
+                <div style="color:#d9534f; font-size:13px;">
+                    {% for error in form.description.errors %}
+                        <p style="margin:3px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Forum Image Field -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="id_image_files" style="
+                font-weight:bold;
+                color:#333;
+                font-size:15px;
+            ">
+                Forum Images (At least one required) *
+            </label>
+            <input 
+                type="file"
+                name="image_files"
+                id="id_image_files"
+                accept="image/*"
+                multiple
+                style="
+                    padding:12px;
+                    border:2px solid #ddd;
+                    border-radius:8px;
+                    font-size:14px;
+                    transition:border-color 0.3s;
+                    cursor:pointer;
+                "
+                onmouseover="this.style.borderColor='#A50000'"
+                onmouseout="this.style.borderColor='#ddd'"
+                onfocus="this.style.borderColor='#0077cc'"
+                onblur="this.style.borderColor='#ddd'"
+            />
+            <p style="font-size:13px; color:#666; margin:5px 0 0 0;">Select one or more images for the forum</p>
+            {% if image_files_error %}
+                <div style="color:#d9534f; font-size:13px;">
+                    <p style="margin:3px 0;">{{ image_files_error }}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Submit Button -->
+        <div style="margin-top:20px; display:flex; gap:15px;">
+            <button type="submit" style="
+                padding:12px 24px;
+                background:#A50000;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+                font-size:15px;
+                cursor:pointer;
+                font-family:'Times New Roman', serif;
+                transition:background 0.3s, transform 0.2s;
+            " 
+            onmouseover="this.style.background='#7A0000'; this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='#A50000'; this.style.transform='translateY(0)'"
+            >
+                Create Forum
+            </button>
+            
+            <a href="{% url 'forum_list' %}" style="
+                padding:12px 24px;
+                background:#555;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+                font-size:15px;
+                text-decoration:none;
+                font-family:'Times New Roman', serif;
+                transition:background 0.3s, transform 0.2s;
+                display:inline-block;
+            "
+            onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'"
+            >
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

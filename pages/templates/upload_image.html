@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - EVSU Portal{% endblock %}
+{% block content %}
+
+<div style="max-width:600px; margin:40px auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); font-family:'Times New Roman', serif;">
+    
+    <!-- Back Button -->
+    <div style="margin-bottom:25px;">
+        <a href="{% url 'forum_detail' forum.pk %}" style="
+            padding:8px 16px;
+            background:#555;
+            color:white;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            transition: background 0.3s, transform 0.2s;
+        "
+        onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'"
+        onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'"
+        >
+            &larr; Back
+        </a>
+    </div>
+
+    <h1 style="color:#7A0000; font-size:28px; margin-bottom:30px;">
+        Upload Image to {{ forum.title }}
+    </h1>
+
+    <form method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:20px;">
+        {% csrf_token %}
+        
+        <!-- Image File Field -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="id_image_file" style="
+                font-weight:bold;
+                color:#333;
+                font-size:15px;
+            ">
+                Image File *
+            </label>
+            <input 
+                type="file"
+                name="image_file"
+                id="id_image_file"
+                accept="image/*"
+                required
+                style="
+                    padding:12px;
+                    border:2px solid #ddd;
+                    border-radius:8px;
+                    font-size:14px;
+                    transition:border-color 0.3s;
+                    cursor:pointer;
+                "
+                onmouseover="this.style.borderColor='#A50000'"
+                onmouseout="this.style.borderColor='#ddd'"
+                onfocus="this.style.borderColor='#0077cc'"
+                onblur="this.style.borderColor='#ddd'"
+            />
+            {% if form.image_file.errors %}
+                <div style="color:#d9534f; font-size:13px;">
+                    {% for error in form.image_file.errors %}
+                        <p style="margin:3px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Caption Field -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+            <label for="id_caption" style="
+                font-weight:bold;
+                color:#333;
+                font-size:15px;
+            ">
+                Image Caption (Optional)
+            </label>
+            <input 
+                type="text"
+                name="caption"
+                id="id_caption"
+                placeholder="Enter a caption for this image..."
+                style="
+                    padding:12px;
+                    border:2px solid #ddd;
+                    border-radius:8px;
+                    font-family:Arial, sans-serif;
+                    font-size:14px;
+                    transition:border-color 0.3s;
+                "
+                onmouseover="this.style.borderColor='#A50000'"
+                onmouseout="this.style.borderColor='#ddd'"
+                onfocus="this.style.borderColor='#0077cc'"
+                onblur="this.style.borderColor='#ddd'"
+            />
+            {% if form.caption.errors %}
+                <div style="color:#d9534f; font-size:13px;">
+                    {% for error in form.caption.errors %}
+                        <p style="margin:3px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Submit Button -->
+        <div style="margin-top:20px; display:flex; gap:15px;">
+            <button type="submit" style="
+                padding:12px 24px;
+                background:#A50000;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+                font-size:15px;
+                cursor:pointer;
+                font-family:'Times New Roman', serif;
+                transition:background 0.3s, transform 0.2s;
+            " 
+            onmouseover="this.style.background='#7A0000'; this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='#A50000'; this.style.transform='translateY(0)'"
+            >
+                Upload Image
+            </button>
+            
+            <a href="{% url 'forum_detail' forum.pk %}" style="
+                padding:12px 24px;
+                background:#555;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+                font-size:15px;
+                text-decoration:none;
+                font-family:'Times New Roman', serif;
+                transition:background 0.3s, transform 0.2s;
+                display:inline-block;
+            "
+            onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'"
+            >
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

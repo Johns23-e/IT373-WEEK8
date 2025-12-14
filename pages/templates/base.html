@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EVSU Portal{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="nav-title" style="display:flex; align-items:center; gap:12px;">
+            <img src="{% static 'img/EVSU.png' %}" alt="EVSU Logo" style="
+                width:50px;
+                height:50px;
+                border-radius:50%;
+                object-fit:cover;
+                box-shadow:0 2px 6px rgba(0,0,0,0.15);
+            "/>
+            EVSU Events
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'forum_list' %}">Gallery</a></li>
+                <li><a href="{% url 'post_list' %}">Posts</a></li>
+                {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'post_create' %}">Create</a></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

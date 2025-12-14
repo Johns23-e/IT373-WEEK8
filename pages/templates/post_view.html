@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} - EVSU Portal{% endblock %}
+{% load static %}
+{% block content %}
+
+<!-- POST CONTAINER -->
+<div style="
+    max-width:800px;
+    margin:40px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    font-family:'Times New Roman', serif;
+">
+
+    <!-- BACK BUTTON -->
+    <div style="margin-bottom:20px;">
+        <a href="{% url 'post_list' %}" style="
+            padding:8px 16px;
+            background:#555;
+            color:white;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            font-family:'Times New Roman', serif;
+            transition: background 0.3s, transform 0.2s;
+        " onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'">
+            &larr; Back
+        </a>
+    </div>
+
+    <!-- POST TITLE & DATE -->
+    <h1 style="color:#7A0000; font-size:32px; margin-bottom:10px;">
+        {{ post.title }}
+    </h1>
+    <p style="font-size:14px; color:#555; margin-bottom:20px;">
+        Posted {{ post.created_at|timesince }} ago
+    </p>
+
+    <!-- EDIT / DELETE BUTTONS -->
+    <div style="margin-bottom:30px; display:flex; gap:15px;">
+        {% if request.user.is_authenticated %}
+            {% if post.author_id == request.user.id %}
+            <a href="{% url 'post_update' post.pk %}" style="
+            padding:8px 16px;
+            background:#A50000;
+            color:white;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            font-family:'Times New Roman', serif;
+            transition: background 0.3s, transform 0.2s;
+        " onmouseover="this.style.background='#7A0000'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#A50000'; this.style.transform='translateY(0)'">
+            Edit
+        </a>
+        <a href="{% url 'post_delete' post.pk %}" style="
+            padding:8px 16px;
+            background:#555;
+            color:white;
+            border:none;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            font-family:'Times New Roman', serif;
+            transition: background 0.3s, transform 0.2s;
+        " onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#555'; this.style.transform='translateY(0)'">
+            Delete
+        </a>
+            {% endif %}
+        {% endif %}
+
+        <!-- LIKE BUTTON -->
+        <form action="{% url 'post_like' post.pk %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="padding:8px 16px; background:#0077cc; color:white; border:none; border-radius:6px; font-weight:bold;">
+                {% if request.user.is_authenticated and request.user in post.likes.all %}Unlike{% else %}Like{% endif %} ({{ post.likes.count }})
+            </button>
+        </form>
+    </div>
+
+    <!-- POST BODY -->
+    <div style="font-size:16px; color:#333; line-height:1.7; margin-bottom:40px;">
+        {{ post.body }}
+    </div>
+
+    <!-- COMMENTS SECTION -->
+    <div>
+        <h3 style="color:#7A0000; margin-bottom:15px; font-size:24px;">
+            Comments ({{ post.comments.count }})
+        </h3>
+        <ul style="list-style:none; padding:0;">
+            {% for comment in post.comments.all %}
+            <li style="
+                background:#f9f9f9;
+                padding:15px 20px;
+                margin-bottom:10px;
+                border-left:4px solid #A50000;
+                border-radius:8px;
+            ">
+                <p style="margin:0; font-weight:bold; color:#333;">{{ comment.author }}</p>
+                <p style="margin:5px 0; color:#555;">{{ comment.text }}</p>
+                <p style="font-size:12px; color:#777;">{{ comment.created_at|timesince }} ago</p>
+            </li>
+            {% empty %}
+            <li style="color:#555; font-style:italic;">No comment yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}
